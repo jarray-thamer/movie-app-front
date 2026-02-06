@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const MovieCard = ({ movie }) => {
   return (
     <div className="max-w-65 bg-white rounded-xl shadow-lg overflow-hidden m-4 border border-gray-200 hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 hover:-translate-y-1 cursor-pointer ">
@@ -19,9 +21,11 @@ const MovieCard = ({ movie }) => {
         </p>
       </div>
       <div className="flex justify-between px-4 pb-4">
-        <button className="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition-colors">
-          Learn more
-        </button>
+        <Link to={`/${movie.imdbID}`}>
+          <button className="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 transition-colors">
+            Learn more
+          </button>
+        </Link>
         <button className="bg-yellow-400 text-gray-900 px-2 py-1 rounded hover:bg-yellow-500 transition-colors">
           Add to Favorite
         </button>
